@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinámicas MMA - +200 Dinámicas Interactivas para Academias</title>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1358012026251354');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1358012026251354&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- UTMIFY Scripts -->
+    <script
+      src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+      data-utmify-prevent-subids
+      async
+      defer
+    ></script>
+    <script>
+      window.pixelId = "6a346183ddd8bc23d551b77c";
+      var a = document.createElement("script");
+      a.setAttribute("async", "");
+      a.setAttribute("defer", "");
+      a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+      document.head.appendChild(a);
+    </script>
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b; /* Zinc 950 */
+            color: #f4f4f5; /* Zinc 100 */
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .content-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-wide {
+            width: 100%;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        /* Colores MMA: Negro Carbón, Rojo Octágono y Oro de Campeonato */
+        .bg-mma-dark { background-color: #09090b; }
+        .bg-mma-card { background-color: #18181b; }
+        .text-mma-gold { color: #f59e0b; }
+        .bg-mma-gold { background-color: #f59e0b; }
+        .text-mma-red { color: #ef4444; }
+        .bg-mma-red { background-color: #ef4444; }
+        
+        /* Botones Gradientes MMA de Impacto */
+        .btn-gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            box-shadow: 0 10px 30px -5px rgba(217, 119, 6, 0.4);
+        }
+        .btn-red-gradient {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            box-shadow: 0 10px 30px -5px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Efectos Mockups */
+        .bonus-mockup {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.8));
+        }
+        .bonus-card:hover .bonus-mockup {
+            transform: translateY(-12px) scale(1.06) rotate(1deg);
+        }
+
+        /* Mockup de Celular Premium con Borde de Oro */
+        .phone-mockup {
+            position: relative;
+            width: 290px;
+            height: 570px;
+            background: #000;
+            border-radius: 40px;
+            border: 6px solid #27272a;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 158, 11, 0.15);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        .phone-mockup:hover {
+            transform: scale(1.02);
+            border-color: #f59e0b;
+        }
+
+        /* Acordeón de Preguntas */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 350px;
+        }
+        .accordion-item.active i {
+            transform: rotate(180deg);
+        }
+
+        /* Animación del FOMO */
+        #fomo-notification {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(150px);
+            opacity: 0;
+        }
+        #fomo-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Contenedor del video tipo REEL */
+        .reel-container {
+            position: relative;
+            width: 100%;
+            max-width: 330px; 
+            margin: 0 auto;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(239, 68, 68, 0.25);
+            background: #000;
+            border: 8px solid #1c1917;
+        }
+        .reel-aspect {
+            position: relative;
+            width: 100%;
+            padding-top: 177.78%; /* Aspect Ratio 9:16 */
+        }
+        .reel-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Octágono decorativo de fondo */
+        .bg-octagon {
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+
+        /* --- SISTEMA DE MARQUEE SIN FIN (DE IZQUIERDA A DERECHA) --- */
+        @keyframes marquee-ltr {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        .marquee-track {
+            display: flex;
+            gap: 2.5rem; /* Separación de 40px equivalente a gap-10 */
+            width: max-content;
+            animation: marquee-ltr 45s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        .fade-edges {
+            mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+
+    <!-- BARRA DE AVISO DE URGENCIA -->
+    <div class="bg-gradient-to-r from-red-600 to-amber-600 text-black py-2.5 text-center text-xs md:text-sm font-black uppercase tracking-widest px-4">
+        ⚡ OFERTA DE LANZAMIENTO EXCLUSIVA PARA ENTRENADORES Y ACADEMIAS DE MMA - 78% DE DESCUENTO
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="section-wide py-16 lg:py-24 bg-gradient-to-b from-zinc-900 via-zinc-950 to-zinc-950 relative overflow-hidden">
+        <!-- Octágonos Decorativos Difuminados -->
+        <div class="absolute top-10 left-10 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="content-container text-center relative z-10">
+            <span class="inline-flex items-center gap-2 bg-zinc-800 border border-zinc-700 text-amber-400 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-widest mb-6">
+                <i data-lucide="swords" class="w-4 h-4"></i> METODOLOGÍA DE COMBATE INTERACTIVO
+            </span>
+            
+            <h2 class="text-mma-gold text-5xl md:text-8xl font-black mb-4 uppercase tracking-tighter italic">
+                +200
+            </h2>
+            <h1 class="text-3xl md:text-6xl lg:text-7xl font-black leading-tight mb-8 uppercase tracking-tight text-white">
+                Dinámicas Interactivas <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500">de MMA Listas Para</span> <br>
+                Revolucionar tu Academia
+            </h1>
+            
+            <p class="text-zinc-400 max-w-3xl mx-auto mb-16 text-base md:text-xl leading-relaxed font-medium">
+                Accede inmediatamente a actividades recreativas, dinámicas de reacción y driles técnicos diseñados para perfeccionar el <span class="text-white font-semibold">striking</span>, el <span class="text-white font-semibold">grappling</span> y la resistencia mental en la jaula. Ideal para instructores de MMA, entrenadores infantiles y dueños de gimnasios de deportes de contacto.
+            </p>
+
+            <!-- REEL VIDEO VSL MMA -->
+            <div class="mb-12 flex justify-center">
+                <div class="reel-container">
+                    <div class="reel-aspect">
+                        <iframe 
+                            src="https://player.vimeo.com/video/1202318937?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" 
+                            class="reel-iframe"
+                            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" 
+                            title="DINAMICAS">
+                        </iframe>
+                    </div>
+                </div>
+                <script src="https://player.vimeo.com/api/player.js"></script>
+            </div>
+
+            <!-- Botón de Acción Principal - Dirige a la sección de Precios -->
+            <div class="mt-8 flex flex-col items-center">
+                <a href="#oferta-seccion" class="btn-gold-gradient text-black font-black py-5 px-10 md:px-16 rounded-2xl text-lg md:text-xl uppercase tracking-widest hover:scale-105 transition-all w-full md:w-auto text-center">
+                    QUIERO VER LA OFERTA DE LANZAMIENTO
+                </a>
+                <p class="text-zinc-500 text-xs mt-3 flex items-center gap-1">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> Compra segura garantizada. Acceso de por vida inmediato.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LO QUE RECIBIRÁS -->
+    <section class="section-wide py-16 bg-zinc-950">
+        <div class="content-container">
+            <h2 class="text-3xl md:text-5xl font-black text-center mb-16 uppercase text-white">
+                ¿Qué vas a recibir <br> <span class="text-mma-gold">en tu caja de herramientas hoy?</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 shadow-xl relative hover:border-amber-500/30 transition-all">
+                    <div class="absolute -top-5 left-8 bg-amber-500 text-black p-3 rounded-2xl shadow-lg">
+                        <i data-lucide="trophy" class="w-8 h-8"></i>
+                    </div>
+                    <div class="mt-4 mb-6">
+                        <h3 class="text-2xl font-black uppercase tracking-tight text-white mb-2">Pack Metodológico Profesional</h3>
+                        <p class="text-zinc-400 text-sm">El arsenal definitivo de dinámicas modernas estructuradas para el combate recreativo e instructivo.</p>
+                    </div>
+                    <ul class="space-y-4 text-zinc-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="smartphone" class="text-mma-gold w-5 h-5 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-bold text-white">Web App Exclusiva: Acceso inmediato 24/7 desde tu celular, tablet o PC en el gimnasio.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="text-emerald-500 w-5 h-5 shrink-0 mt-0.5"></i>
+                            <span class="text-sm">+200 activities divididas en Striking, Grappling, Reacción y Resistencia física.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="text-emerald-500 w-5 h-5 shrink-0 mt-0.5"></i>
+                            <span class="text-sm">Sistema de gamificación (aprendizaje basado en juegos) que engancha a los alumnos.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="text-emerald-500 w-5 h-5 shrink-0 mt-0.5"></i>
+                            <span class="text-sm">Fichas técnicas descargables que puedes imprimir para organizar tu clase semanal.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 shadow-xl relative hover:border-red-500/30 transition-all">
+                    <div class="absolute -top-5 left-8 bg-red-500 text-white p-3 rounded-2xl shadow-lg">
+                        <i data-lucide="shield" class="w-8 h-8"></i>
+                    </div>
+                    <div class="mt-4 mb-6">
+                        <h3 class="text-2xl font-black uppercase tracking-tight text-white mb-2">Formación Segura y Retención</h3>
+                        <p class="text-zinc-400 text-sm">Elimina el aburrimiento y las deserciones en tu gimnasio mediante rutinas dinámicas que protegen la integridad física.</p>
+                    </div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        Desde clases de "Pre-MMA" adaptadas para niños de 5 años hasta driles avanzados de transición de striking a grappling en la pared para jóvenes y adultos. Estas dinámicas enseñan disciplina, juego limpio y respeto marcial, garantizando que los alumnos deseen volver en cada clase.
+                    </p>
+                    <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800 text-center">
+                        <p class="text-xs font-bold uppercase tracking-wider text-red-400">⚡ ¡Apto para todas las disciplinas de base!</p>
+                        <p class="text-zinc-500 text-[11px] mt-1">Perfecto si tu gimnasio enseña Muay Thai, Kickboxing, Jiu-Jitsu Brasileño, Lucha o MMA.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS (CARRUSEL INTERACTIVO LENTO DE IZQUIERDA A DERECHA) -->
+    <section class="section-wide py-16 bg-zinc-900 overflow-hidden">
+        <div class="content-container text-center mb-10">
+            <span class="bg-amber-500 text-black px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-4 inline-block shadow-lg">
+                COACHES SATISFECHOS
+            </span>
+            <h2 class="text-3xl md:text-5xl font-black uppercase text-white">
+                LO QUE NUESTROS <span class="text-mma-red">ENTRENADORES DE MMA</span> ESTÁN DICIENDO
+            </h2>
+        </div>
+
+        <!-- MARQUEE TRACK CONTINUO -->
+        <div class="relative w-full overflow-hidden py-4 fade-edges">
+            <div class="marquee-track">
+                <!-- Bloque 1 de Testimonios -->
+                <div class="phone-mockup">
+                    <img src="https://i.postimg.cc/XJ40mzKg/T1.webp" alt="Testimonio Coach MMA 1" class="w-full h-full object-cover">
+                </div>
+                <div class="phone-mockup">
+                    <img src="https://i.postimg.cc/JnxWL5KB/T2.webp" alt="Testimonio Coach MMA 2" class="w-full h-full object-cover">
+                </div>
+                <div class="phone-mockup">
+                    <img src="https://i.postimg.cc/DZ6KTP5L/T3.webp" alt="Testimonio Coach MMA 3" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Bloque 2 de Testimonios (Duplicado para lograr un bucle perfecto y fluido) -->
+                <div class="phone-mockup">
+                    <img src="https://i.postimg.cc/XJ40mzKg/T1.webp" alt="Testimonio Coach MMA 1" class="w-full h-full object-cover">
+                </div>
+                <div class="phone-mockup">
+                    <img src="https://i.postimg.cc/JnxWL5KB/T2.webp" alt="Testimonio Coach MMA 2" class="w-full h-full object-cover">
+                </div>
+                <div class="phone-mockup">
+                    <img src="https://i.postimg.cc/DZ6KTP5L/T3.webp" alt="Testimonio Coach MMA 3" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE BONOS -->
+    <section class="section-wide py-16 bg-zinc-950 text-white relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-zinc-700 to-transparent"></div>
+        <div class="content-container text-center">
+            <span class="text-mma-red font-extrabold uppercase tracking-widest text-sm">CONSIGUE MÁS POR MENOS</span>
+            <h2 class="text-3xl md:text-5xl font-black mt-4 mb-16 uppercase text-white">
+                ¡Recibe 4 Bonos Exclusivos <span class="text-mma-gold">si compras hoy!</span>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Bono 1 -->
+                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex flex-col h-full shadow-lg bonus-card relative overflow-hidden group">
+                    <div class="h-64 mb-6 flex items-center justify-center overflow-visible shrink-0">
+                        <img src="https://i.postimg.cc/cH0N2b7m/PLANTILLA-DE-GESTION-INTEGRAL-DE-ACADEMIA-MMA.webp" onerror="this.onerror=null; this.src='https://placehold.co/240x240/18181b/f59e0b?text=Plantilla+MMA'" alt="Plantilla de Gestión Integral de Academia MMA" class="w-full h-full object-contain bonus-mockup">
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-amber-500 font-extrabold text-[10px] tracking-widest uppercase block mb-1">BONO 1 • VALORADO EN USD 27.00</span>
+                        <h3 class="font-black text-base mb-3 uppercase tracking-tight leading-snug text-white">PLANTILLA DE GESTIÓN INTEGRAL MMA</h3>
+                        <p class="text-zinc-400 text-xs mb-6 text-balance">Organiza tu academia como un negocio de primer nivel. Controla la asistencia, el flujo de caja, las membresías actives y el progreso marcial de tus alumnos de forma 100% automatizada.</p>
+                    </div>
+                    <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="w-full py-2.5 rounded-lg border border-mma-gold text-mma-gold font-bold text-xs uppercase text-center block bg-amber-500/10 group-hover:bg-amber-500 group-hover:text-black transition-colors">Incluido Gratis</a>
+                </div>
+                
+                <!-- Bono 2 -->
+                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex flex-col h-full shadow-lg bonus-card relative overflow-hidden group">
+                    <div class="h-64 mb-6 flex items-center justify-center overflow-visible shrink-0">
+                        <img src="https://i.postimg.cc/9MCjKnPZ/GUIA-COMUNICACION-PADRES.webp" onerror="this.onerror=null; this.src='https://placehold.co/240x240/18181b/f59e0b?text=Guia+Padres+MMA'" alt="Guía de Comunicación con Padres" class="w-full h-full object-contain bonus-mockup">
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-amber-500 font-extrabold text-[10px] tracking-widest uppercase block mb-1">BONO 2 • VALORADO EN USD 19.00</span>
+                        <h3 class="font-black text-base mb-3 uppercase tracking-tight leading-snug text-white">GUÍA DE COMUNICACIÓN CON PADRES</h3>
+                        <p class="text-zinc-400 text-xs mb-6 text-balance">El secreto para disparar la retención del MMA Infantil. Scripts listos para copiar y pegar en WhatsApp que demuestran el valor pedagógico del deporte, ganando la confianza absoluta de las familias.</p>
+                    </div>
+                    <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="w-full py-2.5 rounded-lg border border-mma-gold text-mma-gold font-bold text-xs uppercase text-center block bg-amber-500/10 group-hover:bg-amber-500 group-hover:text-black transition-colors">Incluido Gratis</a>
+                </div>
+
+                <!-- Bono 3 -->
+                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex flex-col h-full shadow-lg bonus-card relative overflow-hidden group">
+                    <div class="h-64 mb-6 flex items-center justify-center overflow-visible shrink-0">
+                        <img src="https://i.postimg.cc/hjcq658m/CERTIFICADO.webp" onerror="this.onerror=null; this.src='https://placehold.co/240x240/18181b/f59e0b?text=Certificado+MMA'" alt="Certificado Oficial de Grado y Nivel" class="w-full h-full object-contain bonus-mockup">
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-amber-500 font-extrabold text-[10px] tracking-widest uppercase block mb-1">BONO 3 • VALORADO EN USD 15.00</span>
+                        <h3 class="font-black text-base mb-3 uppercase tracking-tight leading-snug text-white">CERTIFICADO DE GRADO Y RENDIMIENTO</h3>
+                        <p class="text-zinc-400 text-xs mb-6 text-balance">Dispara el orgullo de tus alumnos. Diseños de diplomas premium personalizables y listos para imprimir con los que celebrarás los ascensos de nivel, graduaciones y logros dentro del tatami.</p>
+                    </div>
+                    <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="w-full py-2.5 rounded-lg border border-mma-gold text-mma-gold font-bold text-xs uppercase text-center block bg-amber-500/10 group-hover:bg-amber-500 group-hover:text-black transition-colors">Incluido Gratis</a>
+                </div>
+
+                <!-- Bono 4 -->
+                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex flex-col h-full shadow-lg bonus-card relative overflow-hidden group">
+                    <div class="h-64 mb-6 flex items-center justify-center overflow-visible shrink-0">
+                        <img src="https://i.postimg.cc/nzptgPK7/MANUAL-DE-OPERACIO-N-DE-ACADEMIAS.webp" onerror="this.onerror=null; this.src='https://placehold.co/240x240/18181b/f59e0b?text=Manual+Operativo+MMA'" alt="Manual de Operación de Academias" class="w-full h-full object-contain bonus-mockup">
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-amber-500 font-extrabold text-[10px] tracking-widest uppercase block mb-1">BONO 4 • VALORADO EN USD 25.00</span>
+                        <h3 class="font-black text-base mb-3 uppercase tracking-tight leading-snug text-white">MANUAL DE OPERACIÓN DE ACADEMIAS</h3>
+                        <p class="text-zinc-400 text-xs mb-6 text-balance">La guía definitiva del negocio marcial. Descubre el paso a paso para estandarizar tus procesos de seguridad en el octágono, higiene del tatami, atención al cliente y coordinación de instructores.</p>
+                    </div>
+                    <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="w-full py-2.5 rounded-lg border border-mma-gold text-mma-gold font-bold text-xs uppercase text-center block bg-amber-500/10 group-hover:bg-amber-500 group-hover:text-black transition-colors">Incluido Gratis</a>
+                </div>
+            </div>
+
+            <!-- Por qué es crítico -->
+            <div class="mt-20 max-w-4xl mx-auto border-t border-zinc-800 pt-16">
+                <div class="flex flex-col items-center">
+                    <div class="bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 mb-10 text-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-red-500/5 to-amber-500/5 pointer-events-none"></div>
+                        <i data-lucide="shield-alert" class="text-mma-red w-12 h-12 mb-4 mx-auto animate-float"></i>
+                        <h3 class="text-xl md:text-3xl font-black mb-4 uppercase text-white">¿POR QUÉ TU GYM DE MMA NECESITA ESTO?</h3>
+                        <p class="text-zinc-400 leading-relaxed font-medium text-sm md:text-base text-balance">
+                            En las artes marciales mixtas, la retención de alumnos principiantes es el mayor desafío financiero. Si tus clases se basan únicamente en repetir las mismas combinaciones de saco de boxeo, los alumnos se aburren y se van. Al integrar nuestras <span class="text-white font-bold">dinámicas interactivas</span>, tus alumnos asimilarán el grappling y el striking de forma divertida, asegurando que tu academia se mantenga llena mes tras mes.
+                        </p>
+                    </div>
+                    
+                    <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="btn-gold-gradient text-black font-black py-6 px-10 md:px-16 rounded-2xl text-lg md:text-2xl uppercase tracking-wider hover:scale-105 transition-all w-full md:w-auto text-center italic">
+                        RECLAMAR PACK + 4 BONOS EXCLUSIVOS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA (SECCIÓN DE PRECIOS) -->
+    <section id="oferta-seccion" class="section-wide py-16 bg-zinc-900 border-t border-zinc-800">
+        <div class="content-container text-center">
+            <h2 class="text-3xl md:text-5xl font-black mb-8 uppercase tracking-tight text-white">
+                ⚡ ¡OFERTA POR TIEMPO LIMITADO! ⚡
+            </h2>
+            
+            <!-- Countdown -->
+            <div class="flex justify-center gap-4 mb-12">
+                <div class="flex flex-col bg-zinc-950 px-4 py-3 rounded-2xl border border-zinc-800 shadow-xl min-w-[70px]">
+                    <span class="text-3xl md:text-4xl font-black text-mma-gold">00</span>
+                    <span class="text-[9px] text-zinc-500 uppercase font-bold mt-1 tracking-wider">horas</span>
+                </div>
+                <div class="flex flex-col bg-zinc-950 px-4 py-3 rounded-2xl border border-zinc-800 shadow-xl min-w-[70px]">
+                    <span class="text-3xl md:text-4xl font-black text-mma-gold" id="min">05</span>
+                    <span class="text-[9px] text-zinc-500 uppercase font-bold mt-1 tracking-wider">minutos</span>
+                </div>
+                <div class="flex flex-col bg-zinc-950 px-4 py-3 rounded-2xl border border-zinc-800 shadow-xl min-w-[70px]">
+                    <span class="text-3xl md:text-4xl font-black text-mma-gold" id="sec">19</span>
+                    <span class="text-[9px] text-zinc-500 uppercase font-bold mt-1 tracking-wider">segundos</span>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-zinc-950 border-2 border-red-600 rounded-[2.5rem] p-6 md:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-6 right-6 bg-red-600 text-white px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest z-10 shadow-lg animate-pulse">
+                    ACCESO PARA SIEMPRE
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-12 text-left relative z-10">
+                    <div class="w-full md:w-1/2">
+                        <img src="https://i.postimg.cc/26rfMKd4/MOCKUP-OFERTA.webp" onerror="this.onerror=null; this.src='https://placehold.co/400x400/18181b/f59e0b?text=Pack+Completo+MMA'" alt="Pack Completo MMA" class="w-full h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <div class="w-full md:w-1/2">
+                        <span class="text-red-500 text-xs font-black uppercase tracking-widest">PRODUCTO DIGITAL VIP</span>
+                        <h3 class="text-2xl md:text-3.5xl font-black mb-3 leading-tight uppercase tracking-tight text-white text-balance">
+                            SISTEMA COMPLETO +200 DINÁMICAS MMA
+                        </h3>
+                        <p class="text-zinc-400 text-sm mb-8 leading-relaxed">
+                            Forma guerreros apasionados, mantén el orden en tu jaula y duplica el nivel técnico con la metodología interactiva número uno en español.
+                        </p>
+                        
+                        <div class="mb-8">
+                            <span class="text-zinc-500 line-through text-lg font-bold">USD 47.00</span>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-mma-gold font-black text-5xl md:text-6xl">USD 9.99</span>
+                                <span class="text-emerald-500 text-xs bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/20 font-bold uppercase">78% DTO</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center gap-3 text-sm font-semibold text-zinc-300">
+                                <i data-lucide="smartphone" class="text-red-500 w-5 h-5"></i>
+                                Acceso VIP e ilimitado a nuestra Web App
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-semibold text-zinc-300">
+                                <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                +200 Dinámicas Interactivas de Combat
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-semibold text-zinc-300">
+                                <i data-lucide="gift" class="text-amber-500 w-5 h-5"></i>
+                                4 Bonos Exclusivos de Regalo Incluidos
+                            </li>
+                        </ul>
+
+                        <!-- Link de Hotmart integrado en el botón de pago principal -->
+                        <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="w-full py-5 rounded-2xl font-black text-xl btn-gold-gradient text-black hover:opacity-95 transition-all uppercase tracking-wider text-center block shadow-2xl">
+                            🥊 ¡SÍ, QUIERO ADQUIRIR MI PACK DE MMA!
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GARANTÍA -->
+    <section class="section-wide py-16 bg-zinc-950 border-t border-zinc-900">
+        <div class="content-container flex flex-col items-center text-center">
+            <div class="w-24 h-24 mb-6">
+                <!-- SVG de Garantía adaptado con estilo de jaula/escudo premium -->
+                <svg viewBox="0 0 100 100" class="text-amber-500 fill-current drop-shadow-[0_0_10px_rgba(245,158,11,0.3)]">
+                    <path d="M50 5L15 25V50C15 75 50 95 50 95C50 95 85 75 85 50V25L50 5Z" />
+                    <text x="50" y="55" text-anchor="middle" fill="black" font-weight="black" font-size="24" font-family="'Cabinet Grotesk', sans-serif">7</text>
+                    <text x="50" y="72" text-anchor="middle" fill="black" font-weight="black" font-size="10" font-family="'Plus Jakarta Sans', sans-serif">DÍAS</text>
+                </svg>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black mb-4 uppercase text-white tracking-tight">Garantía Incondicional de Combate</h2>
+            <p class="max-w-xl text-zinc-400 leading-relaxed font-medium text-sm md:text-base">
+                Prueba la metodología en tu gimnasio. Si en un plazo de 7 días decides que las dinámicas no son para ti o que no te ayudan a entrenar mejor, te devolveremos el 100% de tu dinero de inmediato. Sin letra chica, sin preguntas difíciles.
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-wide py-16 bg-zinc-900">
+        <div class="content-container max-w-2xl">
+            <h2 class="text-3xl font-black text-center mb-12 uppercase text-white tracking-tight">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <!-- Item 1 -->
+                <div class="accordion-item border border-zinc-800 rounded-2xl overflow-hidden active bg-zinc-950">
+                    <button class="w-full flex items-center justify-between p-6 text-left font-bold" onclick="toggleAccordion(this)">
+                        <span class="uppercase text-sm tracking-wide text-white">¿Cómo obtengo acceso a la plataforma de MMA?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform text-amber-500"></i>
+                    </button>
+                    <div class="accordion-content bg-zinc-950/60 border-t border-zinc-900">
+                        <div class="p-6 text-zinc-400 text-sm leading-relaxed">
+                            Inmediatamente después de confirmar tu pago de USD 9.99, recibirás tus credenciales de forma automatizada en tu correo electrónico para ingresar a la Web App. Podrás acceder de por vida y consultar los contenidos cuando quieras.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="accordion-item border border-zinc-800 rounded-2xl overflow-hidden bg-zinc-950">
+                    <button class="w-full flex items-center justify-between p-6 text-left font-bold" onclick="toggleAccordion(this)">
+                        <span class="uppercase text-sm tracking-wide text-white">¿Requiere alguna instalación en mi celular?</span>
+                        <i data-lucide="chevron-down" class="text-amber-500 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content bg-zinc-950/60 border-t border-zinc-900">
+                        <div class="p-6 text-zinc-400 text-sm leading-relaxed">
+                            No. Es una aplicación web responsiva extremadamente veloz. Solo necesitas conexión a internet y puedes entrar desde tu celular en medio del entrenamiento para consultar la dinámica siguiente directamente en el tatami.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="accordion-item border border-zinc-800 rounded-2xl overflow-hidden bg-zinc-950">
+                    <button class="w-full flex items-center justify-between p-6 text-left font-bold" onclick="toggleAccordion(this)">
+                        <span class="uppercase text-sm tracking-wide text-white">¿Las dinámicas sirven para practicantes adultos?</span>
+                        <i data-lucide="chevron-down" class="text-amber-500 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content bg-zinc-950/60 border-t border-zinc-900">
+                        <div class="p-6 text-zinc-400 text-sm leading-relaxed">
+                            Sí. El 60% del material está diseñado para clases infantiles y juveniles (donde la retención es vital), pero contamos con un amplio módulo de "Driles de Acondicionamiento y Reacción" idóneo para dar variedad y un ambiente de alta energía en las clases de MMA para adultos y competidores.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="section-wide py-16 bg-zinc-950">
+        <div class="content-container">
+            <a href="https://pay.hotmart.com/Q106390969I?checkoutMode=10" class="w-full btn-red-gradient text-white py-6 rounded-2xl font-black text-xl md:text-3xl shadow-2xl hover:scale-[1.02] transition-all flex items-center justify-center gap-4 uppercase tracking-tighter text-center block italic">
+                <i data-lucide="swords" class="w-8 h-8 text-amber-400"></i> QUIERO EMPEZAR MI ENTRENAMIENTO YA
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="section-wide bg-zinc-950 py-16 text-zinc-600 text-center text-xs border-t border-zinc-900">
+        <div class="content-container">
+            <h2 class="text-white font-black text-2xl mb-4 uppercase tracking-wider">MMA Interactivo</h2>
+            <p class="text-amber-500 font-bold uppercase text-[10px] tracking-widest mb-8">EL ARSENAL METODOLÓGICO DEL CAMPEÓN</p>
+            <div class="h-[1px] bg-zinc-900 w-32 mx-auto mb-8"></div>
+            <p class="mb-2 tracking-wide">© 2026 MMA Dinámicas Pro. Todos los derechos reservados.</p>
+            <p class="text-[10px] text-zinc-700">La venta de esta metodología está sujeta a los términos y condiciones de la pasarela autorizada.</p>
+        </div>
+    </footer>
+
+    <!-- FOMO NOTIFICATION -->
+    <div id="fomo-notification" class="fixed bottom-6 right-6 z-[60] bg-zinc-900 border-r-8 border-amber-500 p-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex items-center gap-4 max-w-[320px] border border-zinc-800">
+        <div class="bg-amber-500 text-black p-3 rounded-xl shrink-0">
+            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+        </div>
+        <div class="leading-tight text-left">
+            <p class="text-xs font-black uppercase text-white tracking-tight"><span id="fomo-name">Coach Carlos</span> de <span id="fomo-country">México</span></p>
+            <p class="text-[11px] text-zinc-400 mt-1">Acaba de adquirir el Pack +200 Dinámicas MMA</p>
+        </div>
+    </div>
+
+    <!-- LOGIC SCRIPTS -->
+    <script>
+        // Iniciar Iconos Lucide
+        lucide.createIcons();
+
+        // Acordeón de FAQs
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach(i => { if (i !== item) i.classList.remove('active'); });
+            item.classList.toggle('active');
+        }
+
+        // Cuenta atrás del Timer
+        let minutes = 5; let seconds = 19;
+        const minEl = document.getElementById('min');
+        const secEl = document.getElementById('sec');
+        setInterval(() => {
+            if (seconds > 0) { seconds--; } else { if (minutes > 0) { minutes--; seconds = 59; } }
+            if(minEl) minEl.innerText = minutes.toString().padStart(2, '0');
+            if(secEl) secEl.innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // Datos del sistema FOMO (Conversiones recientes)
+        const fomoData = [
+            { name: "Coach Mario", country: "México" },
+            { name: "Entrenador Sebastián", country: "Colombia" },
+            { name: "Dojo Bushido MMA", country: "Chile" },
+            { name: "Prof. Alejandro", country: "España" },
+            { name: "Team Guerreros Gym", country: "Argentina" },
+            { name: "Academy Evolution", country: "Perú" },
+            { name: "Coach Javier", country: "Ecuador" }
+        ];
+
+        const fomoBox = document.getElementById('fomo-notification');
+        const fomoName = document.getElementById('fomo-name');
+        const fomoCountry = document.getElementById('fomo-country');
+
+        function updateFomo() {
+            const random = fomoData[Math.floor(Math.random() * fomoData.length)];
+            if (random && fomoBox) {
+                fomoName.innerText = random.name;
+                fomoCountry.innerText = random.country;
+                fomoBox.classList.add('show');
+                setTimeout(() => { fomoBox.classList.remove('show'); }, 5000);
+            }
+        }
+
+        // Intervalos de la simulación de compras del FOMO
+        setTimeout(updateFomo, 4000);
+        setInterval(updateFomo, 16000);
+    </script>
+</body>
+</html>
